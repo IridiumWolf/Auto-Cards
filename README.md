@@ -1,79 +1,49 @@
-# Auto-Cards
-Made by LewdLeah ❤️
-## Overview
-Auto-Cards is a plug-and-play scenario script for AI Dungeon that watches your story and automatically writes plot-relevant story cards during normal gameplay. My primary goal was to address the "object permanence problem" by extending story cards and memories with deeper automation. Auto-Cards builds a living reference of your adventure's world as you go.
-## Main Features
-- Object permanence! (sort of)
-- Simple and easy to use, full background automation allows you to focus on gameplay
-- Detects named entities from your story and periodically writes new cards
-- Smart long-term memory updates and summaries for important cards
-- Fully customizable AI card generation and memory summarization prompts
-- Suitable for both free and premium AI Dungeon users alike
-- Optional in-game commands to manually direct the card generation process
-- Optional in-game scripting interface (LSIv2)
-- Optional API for other creators to utilize
-## Permission
-Auto-Cards is both free and open source for anyone to use within their own scenarios or scripts, even including published works. General-purpose usefulness and compatibility were my top design priorities. You have my full permission to use, copy, or modify Auto-Cards. Please be respectful of the fact that not everyone wants to use Auto-Cards, so never beg, demand, harass, or otherwise annoy creators about installing Auto-Cards into their scenarios. Now, please enjoy! ❤️
-## Scenario Script Installation Guide
-1. Use the [AI Dungeon website](https://aidungeon.com/) on PC (or view as desktop if mobile-only)
-2. [Create a new scenario](https://help.aidungeon.com/faq/what-are-scenarios) or edit one of your existing scenarios
-3. Open the `DETAILS` tab at the top while editing your scenario
-4. Scroll down to `Scripting` and toggle ON → `Scripts Enabled`
-5. Select `EDIT SCRIPTS`
-6. Select the `Input` tab on the left
-7. Delete all code within said tab
-8. Copy and paste the following code into your empty `Input` tab:
-```javascript
-// Your "Input" tab should look like this
-const modifier = (text) => {
-  // Your other input modifier scripts go here (preferred)
-  text = AutoCards("input", text);
-  // Your other input modifier scripts go here (alternative)
-  return {text};
-};
-modifier(text);
-```
-9. Select the `Context` tab on the left
-10. Delete all code within said tab
-11. Copy and paste the following code into your empty `Context` tab:
-```javascript
-// Your "Context" tab should look like this
-const modifier = (text) => {
-  // Your other context modifier scripts go here (preferred)
-  [text, stop] = AutoCards("context", text, stop);
-  // Your other context modifier scripts go here (alternative)
-  return {text, stop};
-};
-modifier(text);
-```
-12. Select the `Output` tab on the left
-13. Delete all code within said tab
-14. Copy and paste the following code into your empty `Output` tab:
-```javascript
-// Your "Output" tab should look like this
-const modifier = (text) => {
-  // Your other output modifier scripts go here (preferred)
-  text = AutoCards("output", text);
-  // Your other output modifier scripts go here (alternative)
-  return {text};
-};
-modifier(text);
-```
-15. Select the `Library` tab on the left
-16. Delete all code within said tab
-17. Open my full Library code (hyperlink below) in a new browser tab
-- [Library code](./src/library.js)
-18. Copy my *full* code from the page above and paste into your empty `Library` tab
-19. Click the big yellow `SAVE` button in the top right corner
-20. And you're done!
+# Iridium's Auto-Cards
 
-Keep in mind that any adventures played from your scenario will include Auto-Cards (this also applies retroactively)
-## Useful Links
-### Simple demo scenario
-- [Auto-Cards](https://play.aidungeon.com/scenario/Ddt0Akd-lVtj/auto-cards)
-### My AI Dungeon profile page
-- [LewdLeah](https://play.aidungeon.com/profile/LewdLeah)
-### Auto-Cards discussion thread
-- [Auto-Cards script testing & feedback](https://discord.com/channels/903327676884979802/1347300413652734064/1347300413652734064)
-- [AI Dungeon official Discord server invite](https://discord.gg/MXNqpSbuZT) (required to access the first link)
-- Feel free to ping me anytime @LewdLeah if you'd like to chat or share ideas. But please remember this is a personal passion project for me, something I do because I enjoy it, not as a job. Your kindness, patience, and love mean so much to me~ ❤️
+IridiumWolf's personal build of [Auto-Cards](https://github.com/LewdLeah/Auto-Cards) by **LewdLeah**, an AI Dungeon script that writes and updates plot-relevant story cards while you play.
+
+All credit for the script goes to LewdLeah. For the full documentation, or the stock experience, see the [original](https://github.com/LewdLeah/Auto-Cards).
+
+## What's different
+
+Based on the original library as last updated on 2026-01-12.
+
+| Default setting | Original | This build |
+|---|---|---|
+| Auto-Cards enabled at the start | off | on |
+| "Configure Auto-Cards" card pinned to the top | yes | no |
+| Turns between automatic cards | 28 | 9999 (cards are made on request) |
+| Maximum generated entry length | 600 | 450 |
+| New cards update their own memory | yes | no |
+| Memory size before it is summarized | 3200 | 2750 |
+| Ban titles found in the opening | yes | no |
+
+You can still change these in game from the "Configure Auto-Cards" story card.
+
+- Generated cards have the type **Autocard**, and the script's own cards have the type **Script Config**. The original uses "class" for both.
+- "persian" is no longer on the list of words that can't become a card title (a fix for Pokémon scenarios).
+
+## Usage
+
+Type `/ac Your Title` as an action to make a card. To bring back automatic cards, lower the cooldown in the "Configure Auto-Cards" card.
+
+## Install
+
+1. Open the [AI Dungeon website](https://aidungeon.com/) on a computer and edit your scenario.
+2. In the **Details** tab, scroll down to **Scripting**, turn on **Scripts Enabled** and select **Edit Scripts**.
+3. Replace everything in each tab with the matching file:
+
+| Tab | File |
+|---|---|
+| Library | [src/library.js](src/library.js) |
+| Input | [src/input.js](src/input.js) |
+| Context | [src/context.js](src/context.js) |
+| Output | [src/output.js](src/output.js) |
+
+4. Save.
+
+The `examples` folder is LewdLeah's and is unchanged.
+
+## License
+
+[MIT](LICENSE). Original script © LewdLeah, modifications © IridiumWolf.

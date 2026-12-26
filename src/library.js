@@ -1,5 +1,4 @@
 // Your "Library" tab should look like this
-
 /*
 Auto-Cards
 Made by LewdLeah on May 21, 2025
@@ -16,15 +15,15 @@ function AutoCards(inHook, inText, inStop) {
     */
 
     // Is Auto-Cards already enabled when the adventure begins?
-    const DEFAULT_DO_AC = false
+    const DEFAULT_DO_AC = true
     // (true or false)
 
     // Pin the "Configure Auto-Cards" story card at the top of the player's story cards list?
-    const DEFAULT_PIN_CONFIGURE_CARD = true
+    const DEFAULT_PIN_CONFIGURE_CARD = false
     // (true or false)
 
     // Minimum number of turns in between automatic card generation events?
-    const DEFAULT_CARD_CREATION_COOLDOWN = 28
+    const DEFAULT_CARD_CREATION_COOLDOWN = 9999
     // (0 to 9999)
 
     // Use a bulleted list format for newly generated card entries?
@@ -32,15 +31,15 @@ function AutoCards(inHook, inText, inStop) {
     // (true or false)
 
     // Maximum allowed length for newly generated story card entries?
-    const DEFAULT_GENERATED_ENTRY_LIMIT = 600
+    const DEFAULT_GENERATED_ENTRY_LIMIT = 450
     // (200 to 2000)
 
     // Do newly generated cards have memory updates enabled by default?
-    const DEFAULT_NEW_CARDS_DO_MEMORY_UPDATES = true
+    const DEFAULT_NEW_CARDS_DO_MEMORY_UPDATES = false
     // (true or false)
 
     // Default character limit before the card's memory bank is summarized?
-    const DEFAULT_NEW_CARDS_MEMORY_LIMIT = 3200
+    const DEFAULT_NEW_CARDS_MEMORY_LIMIT = 2750
     // (1750 to 9900)
 
     // Approximately how much shorter should recently compressed memories be? (ratio = 10 * old / new)
@@ -115,11 +114,11 @@ function AutoCards(inHook, inText, inStop) {
     ); // (mimic this comma-list "text" format)
 
     // Default story card "type" used by Auto-Cards? (does not matter)
-    const DEFAULT_CARD_TYPE = "class"
+    const DEFAULT_CARD_TYPE = "Autocard"
     // ("text")
 
     // Should titles mentioned in the "opening" plot component be banned from future card generation by default?
-    const DEFAULT_BAN_TITLES_FROM_OPENING = true
+    const DEFAULT_BAN_TITLES_FROM_OPENING = false
     // (true or false)
 
     //—————————————————————————————————————————————————————————————————————————————————
@@ -231,7 +230,7 @@ function AutoCards(inHook, inText, inStop) {
     * 
     *    Example:
     *    AutoCards().API.generateCard({
-    *      type: "character",         // The category or type of the card; defaults to "class" if omitted
+    *      type: "character",         // The category or type of the card; defaults to "Autocard" if omitted
     *      title: "Leah the Lewd",    // The card's title (required)
     *      keysStart: "Lewd,Leah",    // Optional trigger keywords associated with the card
     *      entryStart: "You are a woman named Leah.", // Existing content to prepend to the AI-generated entry
@@ -241,7 +240,7 @@ function AutoCards(inHook, inText, inStop) {
     *      description: "Player character!", // Freeform notes
     *      memoryStart: "Leah purchased a new sweater.", // Existing memory content
     *      memoryUpdates: true,       // Whether the card's memory bank will update on its own
-    *      memoryLimit: 3200          // Preferred memory bank size before summarization/compression
+    *      memoryLimit: 2750          // Preferred memory bank size before summarization/compression
     *    });
     * 
     * 2. String Mode:
@@ -904,7 +903,7 @@ function AutoCards(inHook, inText, inStop) {
                     // Function call guide:
                     // AutoCards().API.generateCard({
                     //     // All properties except 'title' are optional
-                    //     type: "card type, defaults to 'class' for ease of filtering",
+                    //     type: "card type, defaults to 'Autocard' for ease of filtering",
                     //     title: "card title",
                     //     keysStart: "preexisting card triggers",
                     //     entryStart: "preexisting card entry",
@@ -914,7 +913,7 @@ function AutoCards(inHook, inText, inStop) {
                     //     description: "card notes",
                     //     memoryStart: "preexisting card memory",
                     //     memoryUpdates: true, // card updates when new relevant memories are formed
-                    //     memoryLimit: 3200, // max characters before the card memory is compressed
+                    //     memoryLimit: 2750, // max characters before the card memory is compressed
                     // });
                     if (typeof request === "string") {
                         request = {title: request};
@@ -1661,7 +1660,7 @@ function AutoCards(inHook, inText, inStop) {
             const collections = O.f(args.map(({name, entry, description, singleton, position}) => {
                 const collection = {
                     template: O.f({
-                        type: AC.config.defaultCardType,
+                        type: "Script Config", // IridiumWolf: script-owned cards keep their own type
                         title: name,
                         keys: name,
                         entry,
@@ -3411,7 +3410,7 @@ function AutoCards(inHook, inText, inStop) {
         function getConfigureCardTemplate() {
             const names = getControlVariants().configure;
             return O.f({
-                type: AC.config.defaultCardType,
+                type: "Script Config", // IridiumWolf: script-owned cards keep their own type
                 title: names.title,
                 keys: names.keys,
                 entry: getConfigureCardEntry(),
@@ -3517,7 +3516,7 @@ function AutoCards(inHook, inText, inStop) {
         function getEnableCardTemplate() {
             const names = getControlVariants().enable;
             return O.f({
-                type: AC.config.defaultCardType,
+                type: "Script Config", // IridiumWolf: script-owned cards keep their own type
                 title: names.title,
                 keys: names.keys,
                 entry: prose(
@@ -3693,7 +3692,7 @@ function AutoCards(inHook, inText, inStop) {
                 // Companies
                 "google", "microsoft", "apple", "amazon", "facebook", "tesla", "ibm", "intel", "samsung", "sony", "coca-cola", "nike", "ford", "chevy", "pontiac", "chrysler", "volkswagen", "lambo", "lamborghini", "ferrari", "pizza hut", "taco bell", "ai dungeon", "openai", "mcdonald", "mcdonalds", "kfc", "burger king", "disney",
                 // Nationalities & languages
-                "english", "french", "spanish", "german", "italian", "russian", "chinese", "japanese", "korean", "arabic", "portuguese", "hindi", "american", "canadian", "mexican", "brazilian", "indian", "australian", "egyptian", "greek", "swedish", "norwegian", "danish", "dutch", "turkish", "iranian", "ukraine", "asian", "british", "european", "polish", "thai", "vietnamese", "filipino", "malaysian", "indonesian", "finnish", "estonian", "latvian", "lithuanian", "czech", "slovak", "hungarian", "romanian", "bulgarian", "serbian", "croatian", "bosnian", "slovenian", "albanian", "georgian", "armenian", "azerbaijani", "kazakh", "uzbek", "mongolian", "hebrew", "persian", "pashto", "urdu", "bengali", "tamil", "telugu", "marathi", "gujarati", "swahili", "zulu", "xhosa", "african", "north african", "south african", "north american", "south american", "central american", "colombian", "argentinian", "chilean", "peruvian", "venezuelan", "ecuadorian", "bolivian", "paraguayan", "uruguayan", "cuban", "dominican", "arabian", "roman", "haitian", "puerto rican", "moroccan", "algerian", "tunisian", "saudi", "emirati", "qatarian", "bahraini", "omani", "yemeni", "syrian", "lebanese", "iraqi", "afghan", "pakistani", "sri lankan", "burmese", "laotian", "cambodian", "hawaiian", "victorian",
+                "english", "french", "spanish", "german", "italian", "russian", "chinese", "japanese", "korean", "arabic", "portuguese", "hindi", "american", "canadian", "mexican", "brazilian", "indian", "australian", "egyptian", "greek", "swedish", "norwegian", "danish", "dutch", "turkish", "iranian", "ukraine", "asian", "british", "european", "polish", "thai", "vietnamese", "filipino", "malaysian", "indonesian", "finnish", "estonian", "latvian", "lithuanian", "czech", "slovak", "hungarian", "romanian", "bulgarian", "serbian", "croatian", "bosnian", "slovenian", "albanian", "georgian", "armenian", "azerbaijani", "kazakh", "uzbek", "mongolian", "hebrew", "pashto", "urdu", "bengali", "tamil", "telugu", "marathi", "gujarati", "swahili", "zulu", "xhosa", "african", "north african", "south african", "north american", "south american", "central american", "colombian", "argentinian", "chilean", "peruvian", "venezuelan", "ecuadorian", "bolivian", "paraguayan", "uruguayan", "cuban", "dominican", "arabian", "roman", "haitian", "puerto rican", "moroccan", "algerian", "tunisian", "saudi", "emirati", "qatarian", "bahraini", "omani", "yemeni", "syrian", "lebanese", "iraqi", "afghan", "pakistani", "sri lankan", "burmese", "laotian", "cambodian", "hawaiian", "victorian",
                 // Fantasy stuff
                 "elf", "elves", "elven", "dwarf", "dwarves", "dwarven", "human", "man", "men", "mankind", "humanity",
                 // IPs
@@ -4016,7 +4015,7 @@ function AutoCards(inHook, inText, inStop) {
             // Method call guide:
             // Internal.generateCard({
             //     // All properties except 'title' are optional
-            //     type: "card type, defaults to 'class' for ease of filtering",
+            //     type: "card type, defaults to 'Autocard' for ease of filtering",
             //     title: "card title",
             //     keysStart: "preexisting card triggers",
             //     entryStart: "preexisting card entry",
@@ -4026,7 +4025,7 @@ function AutoCards(inHook, inText, inStop) {
             //     description: "card notes",
             //     memoryStart: "preexisting card memory",
             //     memoryUpdates: true, // card updates when new relevant memories are formed
-            //     memoryLimit: 3200, // max characters before the card memory is compressed
+            //     memoryLimit: 2750, // max characters before the card memory is compressed
             // });
             const titleKeyPair = formatTitle((request.title ?? "").toString());
             const title = predefinedPair[0] || titleKeyPair.newTitle;
@@ -4189,7 +4188,7 @@ function AutoCards(inHook, inText, inStop) {
             const debugCardName = "Debug Log";
             banTitle(debugCardName);
             const card = getSingletonCard(true, O.f({
-                type: AC.config.defaultCardType,
+                type: "Script Config", // IridiumWolf: script-owned cards keep their own type
                 title: debugCardName,
                 keys: debugCardName,
                 entry: "The debug console log will print to the notes section below.",
@@ -4245,7 +4244,7 @@ function AutoCards(inHook, inText, inStop) {
                     continue;
                 }
                 // An ideal auto-card's entry starts with "{title: Example of Greatness}" (example)
-                // An ideal auto-card's description contains "{updates: true, limit: 3200}" (example)
+                // An ideal auto-card's description contains "{updates: true, limit: 2750}" (example)
                 if (checkPlurals(denumberName(card.title.replace("\n", "")), t => isBanned(t))) {
                     checkRemaining();
                     continue;
@@ -4607,7 +4606,7 @@ function AutoCards(inHook, inText, inStop) {
         return boundInteger(200, entryLimit, 2000, 600);
     }
     function validateMemoryLimit(memoryLimit) {
-        return boundInteger(1750, memoryLimit, 9900, 3200);
+        return boundInteger(1750, memoryLimit, 9900, 2750);
     }
     function validateMemCompRatio(memCompressRatio) {
         return boundInteger(20, memCompressRatio, 1250, 25);
@@ -4700,7 +4699,7 @@ function AutoCards(inHook, inText, inStop) {
                 "Summarize below:"
             ), "string"),
             // All cards constructed by AC will inherit this type by default
-            defaultCardType: check(DEFAULT_CARD_TYPE, "class", "string")
+            defaultCardType: check(DEFAULT_CARD_TYPE, "Autocard", "string")
         });
     }
     function getDefaultConfigBans() {
@@ -5946,7 +5945,7 @@ function AutoCards(inHook, inText, inStop) {
         }
         function setData(primaryVariant, secondaryVariant) {
             const dataCardTemplate = O.f({
-                type: AC.config.defaultCardType,
+                type: "Script Config", // IridiumWolf: script-owned cards keep their own type
                 title: primaryVariant.title,
                 keys: primaryVariant.keys,
                 entry: (function() {
